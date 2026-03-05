@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Civil Engineering Board Exam Practice</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f3f4f6;margin:0;padding:40px;display:flex;justify-content:center}
+.container{background:white;padding:30px;border-radius:14px;max-width:700px;width:100%;box-shadow:0 10px 25px rgba(0,0,0,0.1)}
+h1{text-align:center;margin-bottom:10px}
+.category{color:#666;font-size:14px;margin-bottom:20px;text-align:center}
+.question{font-size:20px;margin-bottom:20px}
+.choices button{display:block;width:100%;margin:8px 0;padding:12px;border-radius:8px;border:1px solid #ccc;background:white;cursor:pointer}
+.choices button:hover{background:#f0f0f0}
+.answer{margin-top:20px;padding:15px;border-radius:8px;background:#eef2ff;display:none}
+.controls{margin-top:20px;display:flex;gap:10px}
+.controls button{flex:1;padding:12px;border:none;border-radius:8px;background:#111827;color:white;cursor:pointer}
+.correct{background:#bbf7d0 !important}
+.wrong{background:#fecaca !important}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>CE Board Exam Practice</h1>
+<div class="category" id="category"></div>
+<div class="question" id="question"></div>
+
+<div class="choices" id="choices"></div>
+
+<div class="answer" id="answer"></div>
+
+<div class="controls">
+<button id="showBtn">Show Answer</button>
+<button id="nextBtn">Next Question</button>
+</div>
+</div>
+
+<script>
+
+// Question Bank
+const questions=[
+{
+category:"Engineering Mathematics",
+question:"If a beam carries a uniformly distributed load w over span L, what is the maximum bending moment?",
+choices:["wL²/4","wL²/8","wL²/16","wL/2"],
+correctIndex:1,
+answer:"Maximum bending moment for a simply supported beam with UDL is wL²/8 at midspan."
+},
+{
+category:"Structural Engineering",
+question:"What is the unit of Modulus of Elasticity?",
+choices:["Pa","m/s","kN","kg"],
+correctIndex:0,
+answer:"Modulus of Elasticity is stress/strain therefore unit is Pascal (Pa)."
+},
+{
+category:"Geotechnical Engineering",
+question:"Who is known as the Father of Soil Mechanics?",
+choices:["Karl Terzaghi","Isaac Newton","Stephen Timoshenko","Robert Hooke"],
+correctIndex:0,
+answer:"Karl Terzaghi is considered the father of soil mechanics."
+},
+{
+category:"Hydraulics",
+question:"What is the SI unit of discharge?",
+choices:["m³/s","L","Pa","m²"],
+correctIndex:0,
+answer:"Discharge is volume flow rate therefore SI unit is cubic meter per second (m³/s)."
+},
+{
+category:"Engineering Mathematics",
+question:"Derivative of x² is:",
+choices:["x","2x","x²","2"],
+correctIndex:1,
+answer:"Using power rule d/dx(x²)=2x"
+}
+]
+
+let currentIndex=null
+let selectedIndex=null
+
+function loadQuestion(){
+
+currentIndex=Math.floor(Math.random()*questions.length)
+selectedIndex=null
+
+const q=questions[currentIndex]
+
+document.getElementById("category").innerText=q.category
+
+document.getElementById("question").innerText=q.question
+
+const choicesDiv=document.getElementById("choices")
+choicesDiv.innerHTML=""
+
+q.choices.forEach((choice,i)=>{
+const btn=document.createElement("button")
+btn.innerText=choice
+btn.onclick=()=>selectChoice(i,btn)
+choicesDiv.appendChild(btn)
+})
+
+const ans=document.getElementById("answer")
+ans.style.display="none"
+ans.innerText=""
+}
+
+function selectChoice(index,button){
+selectedIndex=index
+
+const buttons=document.querySelectorAll(".choices button")
+buttons.forEach(b=>{
+ b.classList.remove("correct","wrong")
+})
+
+button.style.background="#dbeafe"
+}
+
+function showAnswer(){
+
+if(currentIndex===null) return
+
+const q=questions[currentIndex]
+
+const buttons=document.querySelectorAll(".choices button")
+
+buttons.forEach((btn,i)=>{
+ if(i===q.correctIndex){
+ btn.classList.add("correct")
+ }
+ if(selectedIndex!==null && i===selectedIndex && i!==q.correctIndex){
+ btn.classList.add("wrong")
+ }
+})
+
+const ans=document.getElementById("answer")
+ans.innerText="Answer: "+q.answer
+ans.style.display="block"
+}
+
+function nextQuestion(){
+loadQuestion()
+}
+
+// Attach events safely
+
+document.getElementById("showBtn").addEventListener("click",showAnswer)
+document.getElementById("nextBtn").addEventListener("click",nextQuestion)
+
+// Load first question
+loadQuestion()
+
+
+// ===== Basic Test Cases =====
+
+function runTests(){
+console.assert(Array.isArray(questions),"Question bank must be an array")
+console.assert(questions.length>0,"Question bank should not be empty")
+questions.forEach(q=>{
+ console.assert(q.choices.length>=2,"Each question needs at least 2 choices")
+ console.assert(q.correctIndex>=0 && q.correctIndex<q.choices.length,"Correct index must be valid")
+})
+}
+
+runTests()
+
+</script>
+
+</body>
+</html>
